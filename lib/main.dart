@@ -11,7 +11,7 @@ class MyApp extends StatelessWidget {
     @override
  Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Flutter Drawer + BottomNav',
+      title: 'Flutter + Animasi',
       debugShowCheckedModeBanner: false,
       home: HomeScreen(),
     );
@@ -27,9 +27,9 @@ class _HomeScreenState extends State<HomeScreen> {
   int _selectedIndex = 0;
 
   final List<Widget> _pages = [
-    Center(child: Text('Halaman Home', style: TextStyle(fontSize: 22))),
-    Center(child: Text('Halaman User', style: TextStyle(fontSize: 22))),
-    Center(child: Text('Halaman Pengaturan', style: TextStyle(fontSize: 22))),
+    Center(child: Text('🏠 Halaman Home', style: TextStyle(fontSize: 22))),
+    Center(child: Text('👤 Halaman User', style: TextStyle(fontSize: 22))),
+    Center(child: Text('⚙️ Halaman Pengaturan', style: TextStyle(fontSize: 22))),
   ];
 
   void _onItemTapped(int index) {
@@ -41,24 +41,18 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text('Flutter dengan BottomNav')),
-      drawer: Drawer(
-        child: ListView(
-          padding: EdgeInsets.zero,
-          children: const [
-            DrawerHeader(
-              decoration: BoxDecoration(color: Colors.blue),
-              child: Center(
-                child: Text(
-                  'Menu Sidebar',
-                  style: TextStyle(color: Colors.white, fontSize: 20),
-                ),
-              ),
-            ),
-          ],
-        ),
+      appBar: AppBar(title: Text('Flutter + Animasi')),
+      body: AnimatedSwitcher(
+        duration: const Duration(milliseconds: 400),
+        transitionBuilder: (child, animation) {
+          final offsetAnimation = Tween<Offset>(
+            begin: const Offset(0.1, 0),
+            end: Offset.zero,
+          ).animate(animation);
+          return SlideTransition(position: offsetAnimation, child: child);
+        },
+        child: _pages[_selectedIndex],
       ),
-      body: _pages[_selectedIndex],
       bottomNavigationBar: BottomNavigationBar(
         currentIndex: _selectedIndex,
         onTap: _onItemTapped,
@@ -70,8 +64,7 @@ class _HomeScreenState extends State<HomeScreen> {
       ),
     );
   }
-}
-      
+}     
 
 
 
