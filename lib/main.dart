@@ -9,22 +9,39 @@ class MyApp extends StatelessWidget {
 
   // This widget is the root of your application.
     @override
-  Widget build(BuildContext context) {
+ Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Flutter Drawer',
-      home: HomeScreen(),
+      title: 'Flutter Drawer + BottomNav',
       debugShowCheckedModeBanner: false,
+      home: HomeScreen(),
     );
   }
 }
 
-class HomeScreen extends StatelessWidget {
+class HomeScreen extends StatefulWidget {
+  @override
+  _HomeScreenState createState() => _HomeScreenState();
+}
+
+class _HomeScreenState extends State<HomeScreen> {
+  int _selectedIndex = 0;
+
+  final List<Widget> _pages = [
+    Center(child: Text('Halaman Home', style: TextStyle(fontSize: 22))),
+    Center(child: Text('Halaman User', style: TextStyle(fontSize: 22))),
+    Center(child: Text('Halaman Pengaturan', style: TextStyle(fontSize: 22))),
+  ];
+
+  void _onItemTapped(int index) {
+    setState(() {
+      _selectedIndex = index;
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: Text('Sidebar Flutter'),
-      ),
+      appBar: AppBar(title: Text('Flutter dengan BottomNav')),
       drawer: Drawer(
         child: ListView(
           padding: EdgeInsets.zero,
@@ -38,22 +55,18 @@ class HomeScreen extends StatelessWidget {
                 ),
               ),
             ),
-            ListTile(
-              leading: Icon(Icons.home),
-              title: Text('Beranda'),
-            ),
-            ListTile(
-              leading: Icon(Icons.person),
-              title: Text('Profil'),
-            ),
           ],
         ),
       ),
-      body: Center(
-        child: Text(
-          'Tampilan dengan Sidebar',
-          style: TextStyle(fontSize: 20),
-        ),
+      body: _pages[_selectedIndex],
+      bottomNavigationBar: BottomNavigationBar(
+        currentIndex: _selectedIndex,
+        onTap: _onItemTapped,
+        items: const [
+          BottomNavigationBarItem(icon: Icon(Icons.home), label: 'Home'),
+          BottomNavigationBarItem(icon: Icon(Icons.person), label: 'User'),
+          BottomNavigationBarItem(icon: Icon(Icons.settings), label: 'Pengaturan'),
+        ],
       ),
     );
   }
